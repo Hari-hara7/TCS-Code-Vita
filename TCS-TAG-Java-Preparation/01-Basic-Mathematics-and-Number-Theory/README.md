@@ -1,237 +1,831 @@
-# Basic Mathematics and Number Theory
+# TCS TGA Prep: Basic Maths and Number Theory (Java)
 
-- **Questions:** 20 (Q1–Q20)
-- **Difficulty:** 15 Easy, 5 Medium (practice classification)
-- **Overview:** Divisibility, primes, Euclid's algorithm, digit processing, and elementary sequences.
-- **Concepts:** Loops, conditionals, modular arithmetic, `long`, and boundary handling.
+**Format used:** class `Main`, `Scanner` input, no prompt messages, output only the answer. Check the class name and output text shown in your test, and match them exactly.
 
-Each exercise below defines its own standard input and output. These are practice formulations, not official TCS statements. Unless stated otherwise, integers fit in signed 64-bit values and ranges are inclusive.
+## 1. Check Prime
 
-## Q1. Check whether a number is prime
-**Difficulty:** Easy. **Statement:** Print `Prime` if n is prime, otherwise `Not Prime`. **Input:** One integer n. **Output:** One label. **Sample input:** `7` **Sample output:** `Prime`. **Constraints:** -10^9 ≤ n ≤ 10^9. **Assumption:** Values below 2 are not prime.
+**Input:** One integer N  
+**Logic:** Numbers below 2 are not prime. Try divisors up to √N.
 
-Trial division only needs to check divisors through √n. Check `i <= n / i` to avoid overflow.
 ```java
 import java.util.*;
+
 public class Main {
-  public static void main(String[] args) {
-    Scanner sc = new Scanner(System.in); long n = sc.nextLong(); boolean prime = n >= 2;
-    for (long i = 2; prime && i <= n / i; i++) if (n % i == 0) prime = false;
-    System.out.println(prime ? "Prime" : "Not Prime");
-  }
+    static boolean isPrime(long x) {
+        if (x < 2) return false;
+        for (long i = 2; i <= x / i; i++) {
+            if (x % i == 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        System.out.println(isPrime(n) ? "Prime" : "Not Prime");
+    }
 }
 ```
-**Dry run:** For 7, test 2; no divisor, so print Prime. **Complexity:** O(√n) time, O(1) space. **Edge cases:** n < 2, 2, a large prime, a perfect square.
 
-## Q2. Print all prime numbers in a given range
-**Difficulty:** Easy. **Statement:** Print primes from inclusive L to R, one space separated line; print an empty line if none. **Input:** L R. **Output:** Prime values. **Sample input:** `10 20` **Sample output:** `11 13 17 19`. **Constraints:** -10^6 ≤ L ≤ R ≤ 10^6.
-Test each candidate by trial division.
+**Sample input**
+```
+29
+```
+**Output**
+```
+Prime
+```
+
+## 2. Primes in a Range
+
+**Input:** Two integers L R  
+**Logic:** Test every number from L to R.
+
 ```java
 import java.util.*;
+
 public class Main {
-  static boolean prime(int n) { if (n < 2) return false; for (int d=2; d<=n/d; d++) if(n%d==0)return false; return true; }
-  public static void main(String[] args) { Scanner s=new Scanner(System.in); int l=s.nextInt(),r=s.nextInt(); StringJoiner out=new StringJoiner(" "); for(int x=Math.max(2,l);x<=r;x++)if(prime(x))out.add(""+x); System.out.println(out); }
+    static boolean isPrime(long x) {
+        if (x < 2) return false;
+        for (long i = 2; i <= x / i; i++) {
+            if (x % i == 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long m = sc.nextLong();
+        long low = Math.min(n, m), high = Math.max(n, m);
+        StringBuilder sb = new StringBuilder();
+        for (long i = low; i <= high; i++) {
+            if (isPrime(i)) sb.append(i).append(" ");
+        }
+        System.out.println(sb.length() == 0 ? "None" : sb.toString().trim());
+    }
 }
 ```
-**Dry run:** Candidates 10 through 20 produce 11, 13, 17, 19. **Complexity:** O((R−L+1)√R), O(1) auxiliary space. **Edges:** Reversed range is excluded by constraints; no primes; L < 2.
 
-## Q3. Find all prime factors of a number
-**Difficulty:** Easy. **Statement:** Print prime factors with multiplicity in ascending order. **Input:** Positive n. **Output:** Space-separated factors. **Sample input:** `84` **Sample output:** `2 2 3 7`. **Constraints:** 1 ≤ n ≤ 10^12.
-Repeatedly divide by each candidate factor.
+**Sample input**
+```
+10 30
+```
+**Output**
+```
+11 13 17 19 23 29
+```
+
+## 3. Distinct Prime Factors
+
+**Input:** One integer N (N > 1)  
+**Logic:** When i divides N, print it once, then remove every copy of it.
+
 ```java
 import java.util.*;
+
 public class Main {
-  public static void main(String[] args) { Scanner s=new Scanner(System.in); long n=s.nextLong(); StringJoiner o=new StringJoiner(" "); for(long p=2;p<=n/p;p++)while(n%p==0){o.add(""+p);n/=p;} if(n>1)o.add(""+n); System.out.println(o); }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (n < 2) {
+            System.out.println("None");
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (long i = 2; i <= n / i; i++) {
+            if (n % i == 0) {
+                sb.append(i).append(" ");
+                while (n % i == 0) n /= i;
+            }
+        }
+        if (n > 1) sb.append(n);
+        System.out.println(sb.toString().trim());
+    }
 }
 ```
-**Dry run:** 84 divides by 2 twice, then 3, leaving 7. **Complexity:** O(√n) time, O(number of factors) output space. **Edges:** n=1 prints an empty line; prime n prints itself.
 
-## Q4. Prime factorization in ascending order
-**Difficulty:** Easy. **Statement:** Print each distinct prime factor and its exponent as `p^e`, ascending by p. **Input:** Positive n. **Output:** Space-separated terms. **Sample input:** `360` **Sample output:** `2^3 3^2 5^1`. **Constraints:** 1 ≤ n ≤ 10^12. **Assumption:** For n=1, print `1`.
-Count each factor while dividing.
+**Sample input**
+```
+360
+```
+**Output**
+```
+2 3 5
+```
+
+## 4. Prime Factorization (Ascending)
+
+**Input:** One integer N (N > 1)  
+**Logic:** Divide by the smallest i again and again. Repeated factors are printed.
+
 ```java
 import java.util.*;
+
 public class Main {
-  public static void main(String[] args) { Scanner s=new Scanner(System.in); long n=s.nextLong(); StringJoiner o=new StringJoiner(" "); for(long p=2;p<=n/p;p++){int e=0;while(n%p==0){n/=p;e++;}if(e>0)o.add(p+"^"+e);}if(n>1)o.add(n+"^1");System.out.println(n==1&&o.length()==0?"1":o); }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (n < 2) {
+            System.out.println("None");
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (long i = 2; i <= n / i; i++) {
+            while (n % i == 0) {
+                sb.append(i).append(" ");
+                n /= i;
+            }
+        }
+        if (n > 1) sb.append(n);
+        System.out.println(sb.toString().trim());
+    }
 }
 ```
-**Dry run:** 360 = 2³·3²·5. **Complexity:** O(√n), O(number of distinct factors). **Edges:** n=1, prime n, repeated powers.
 
-## Q5. Find the GCD of two numbers
-**Difficulty:** Easy. **Statement:** Print the nonnegative greatest common divisor. **Input:** Two signed integers. **Output:** GCD. **Sample input:** `48 18` **Sample output:** `6`. **Constraints:** |a|, |b| ≤ 10^18.
-Apply Euclid's remainder algorithm to absolute values.
+**Sample input**
+```
+360
+```
+**Output**
+```
+2 2 2 3 3 5
+```
+
+## 5. GCD of Two Numbers
+
+**Input:** Two integers A B  
+**Logic:** Euclid: replace (a, b) with (b, a % b) until b is 0.
+
 ```java
 import java.util.*;
+
 public class Main {
-  public static void main(String[] args) { Scanner s=new Scanner(System.in); long a=Math.abs(s.nextLong()),b=Math.abs(s.nextLong());while(b!=0){long t=a%b;a=b;b=t;}System.out.println(a); }
+    static long gcd(long a, long b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b != 0) {
+            long r = a % b;
+            a = b;
+            b = r;
+        }
+        return a;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long m = sc.nextLong();
+        System.out.println(gcd(n, m));
+    }
 }
 ```
-**Dry run:** (48,18)→(18,12)→(12,6)→(6,0). **Complexity:** O(log min(a,b)), O(1). **Edges:** one input zero; both zero gives 0.
 
-## Q6. Find the LCM of two numbers
-**Difficulty:** Easy. **Statement:** Print the nonnegative least common multiple; define LCM(0,x)=0. **Input:** Two integers. **Output:** LCM. **Sample input:** `12 18` **Sample output:** `36`. **Constraints:** absolute inputs ≤ 10^9.
-Compute `abs(a / gcd(a,b) * b)` to reduce overflow risk.
+**Sample input**
+```
+24 36
+```
+**Output**
+```
+12
+```
+
+## 6. LCM of Two Numbers
+
+**Input:** Two integers A B  
+**Logic:** LCM = a / GCD × b. Divide first to avoid overflow.
+
 ```java
 import java.util.*;
+
 public class Main {
-  static long gcd(long a,long b){while(b!=0){long t=a%b;a=b;b=t;}return a;}
-  public static void main(String[] z){Scanner s=new Scanner(System.in);long a=s.nextLong(),b=s.nextLong();long g=gcd(Math.abs(a),Math.abs(b));System.out.println(g==0?0:Math.abs(a/g*b));}
+    static long gcd(long a, long b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b != 0) {
+            long r = a % b;
+            a = b;
+            b = r;
+        }
+        return a;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long m = sc.nextLong();
+        if (n == 0 || m == 0) System.out.println(0);
+        else System.out.println(Math.abs(n / gcd(n, m) * m));
+    }
 }
 ```
-**Dry run:** gcd(12,18)=6, then 12/6×18=36. **Complexity:** O(log min), O(1). **Edges:** zero inputs; negatives.
 
-## Q7. Find the GCD and LCM of an array
-**Difficulty:** Medium. **Statement:** Print array GCD and LCM on one line. **Input:** n followed by n integers. **Output:** `gcd lcm`. **Sample input:** `3 4 6 8` **Sample output:** `2 24`. **Constraints:** 1≤n≤100, values 0..10^6. **Assumption:** LCM is computed in `long`.
-Fold gcd and lcm across the array.
+**Sample input**
+```
+24 36
+```
+**Output**
+```
+72
+```
+
+## 7. GCD and LCM of an Array
+
+**Input:** N, then N integers  
+**Logic:** Combine the elements one by one. Very large LCMs can overflow long.
+
 ```java
 import java.util.*;
+
 public class Main {
-  static long g(long a,long b){while(b!=0){long t=a%b;a=b;b=t;}return a;}
-  public static void main(String[] z){Scanner s=new Scanner(System.in);int n=s.nextInt();long gcd=0,lcm=1;for(int i=0;i<n;i++){long x=s.nextLong();gcd=g(gcd,x);lcm=(lcm==0||x==0)?0:lcm/g(lcm,x)*x;}System.out.println(gcd+" "+lcm);}
+    static long gcd(long a, long b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b != 0) {
+            long r = a % b;
+            a = b;
+            b = r;
+        }
+        return a;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (n <= 0) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long g = 0, l = 1;
+        for (int i = 0; i < n; i++) {
+            if (!sc.hasNextLong()) {
+                System.out.println("Invalid Input");
+                return;
+            }
+            long x = Math.abs(sc.nextLong());
+            g = gcd(g, x);
+            if (x == 0 || l == 0) l = 0;
+            else l = l / gcd(l, x) * x;
+        }
+        System.out.println(g + " " + l);
+    }
 }
 ```
-**Dry run:** gcd fold gives 2; lcm fold gives 24. **Complexity:** O(n log M), O(1). **Edges:** zeros; n=1; LCM overflow outside stated limits.
 
-## Q8. Check whether a number is a perfect number
-**Difficulty:** Easy. **Statement:** A positive n is perfect when its positive proper divisors sum to n. Print `Yes` or `No`. **Input:** n. **Output:** label. **Sample input:** `28` **Sample output:** `Yes`. **Constraints:** 1≤n≤10^9.
-Sum divisor pairs up to √n, excluding n itself.
+**Sample input**
+```
+3
+12 18 24
+```
+**Output**
+```
+6 72
+```
+
+## 8. Perfect Number
+
+**Input:** One integer N  
+**Logic:** Sum of divisors excluding N equals N (6 = 1+2+3).
+
 ```java
 import java.util.*;
+
 public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);long n=s.nextLong(),sum=0;if(n>1)sum=1;for(long d=2;d<=n/d;d++)if(n%d==0){sum+=d;if(d!=n/d)sum+=n/d;}System.out.println(n>1&&sum==n?"Yes":"No");}
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        long sum = (n > 1) ? 1 : 0;
+        for (long i = 2; i <= n / i; i++) {
+            if (n % i == 0) {
+                sum += i;
+                if (i != n / i) sum += n / i;
+            }
+        }
+        System.out.println(n > 1 && sum == n ? "Perfect" : "Not Perfect");
+    }
 }
 ```
-**Dry run:** Proper divisors of 28 sum 1+2+4+7+14=28. **Complexity:** O(√n), O(1). **Edges:** 1 is not perfect; prime values.
 
-## Q9. Check whether a number is an Armstrong number
-**Difficulty:** Easy. **Statement:** n is Armstrong if the sum of each decimal digit raised to the number of digits equals n. Print Yes/No. **Input:** Nonnegative n. **Output:** label. **Sample input:** `153` **Sample output:** `Yes`. **Constraints:** 0≤n≤10^9.
-Extract digits and compute powers using integer multiplication.
+**Sample input**
+```
+28
+```
+**Output**
+```
+Perfect
+```
+
+## 9. Armstrong Number
+
+**Input:** One integer N (N ≥ 0)  
+**Logic:** Sum of each digit raised to the number of digits equals N.
+
 ```java
 import java.util.*;
+
 public class Main {
-  static long pow(int a,int b){long r=1;while(b-->0)r*=a;return r;}
-  public static void main(String[] z){Scanner s=new Scanner(System.in);long n=s.nextLong(),x=n,sum=0;int k=Long.toString(n).length();do{sum+=pow((int)(x%10),k);x/=10;}while(x>0);System.out.println(sum==n?"Yes":"No");}
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (n < 0) {
+            System.out.println("Not Armstrong");
+            return;
+        }
+        int digits = String.valueOf(n).length();
+        long sum = 0;
+        for (long t = n; t > 0; t /= 10) {
+            long d = t % 10, p = 1;
+            for (int i = 0; i < digits; i++) p *= d;
+            sum += p;
+        }
+        System.out.println(sum == n ? "Armstrong" : "Not Armstrong");
+    }
 }
 ```
-**Dry run:** 1³+5³+3³=153. **Complexity:** O(d²) with simple exponent loop, O(1). **Edges:** 0 and single-digit numbers are Armstrong.
 
-## Q10. Check whether a number is a palindrome
-**Difficulty:** Easy. **Statement:** Print Yes if decimal representation reads the same backward; negative values are not palindromes. **Input:** Integer n. **Output:** label. **Sample input:** `12321` **Sample output:** `Yes`. **Constraints:** -10^18≤n≤10^18.
-Reverse digits and compare.
+**Sample input**
+```
+153
+```
+**Output**
+```
+Armstrong
+```
+
+## 10. Palindrome Number
+
+**Input:** One integer N  
+**Logic:** Reverse the digits and compare. Negative numbers are not palindromes.
+
 ```java
 import java.util.*;
+
 public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);long n=s.nextLong(),x=n,r=0;if(n>=0)while(x>0){r=r*10+x%10;x/=10;}System.out.println(n>=0&&r==n?"Yes":"No");}
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        long rev = 0;
+        for (long t = n; t > 0; t /= 10) {
+            rev = rev * 10 + t % 10;
+        }
+        System.out.println(n >= 0 && rev == n ? "Palindrome" : "Not Palindrome");
+    }
 }
 ```
-**Dry run:** 12321 reverses to 12321. **Complexity:** O(d), O(1). **Edges:** zero is palindrome; negatives are not.
 
-## Q11. Check whether a number is a strong number
-**Difficulty:** Easy. **Statement:** Print Yes if n equals the sum of factorials of its decimal digits. **Input:** Nonnegative n. **Output:** label. **Sample input:** `145` **Sample output:** `Yes`. **Constraints:** 0≤n≤10^9.
-Precompute digit factorials and sum them.
+**Sample input**
+```
+1221
+```
+**Output**
+```
+Palindrome
+```
+
+## 11. Strong Number
+
+**Input:** One integer N  
+**Logic:** Sum of the factorials of the digits equals N (145 = 1!+4!+5!).
+
 ```java
 import java.util.*;
+
 public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);long n=s.nextLong(),x=n,sum=0;int[] f={1,1,2,6,24,120,720,5040,40320,362880};do{sum+=f[(int)(x%10)];x/=10;}while(x>0);System.out.println(sum==n?"Yes":"No");}
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        long sum = 0;
+        for (long t = n; t > 0; t /= 10) {
+            long fact = 1;
+            for (int i = 2; i <= t % 10; i++) fact *= i;
+            sum += fact;
+        }
+        System.out.println(n > 0 && sum == n ? "Strong" : "Not Strong");
+    }
 }
 ```
-**Dry run:** 1!+4!+5!=145. **Complexity:** O(d), O(1). **Edges:** 1 and 2 are strong; zero digit contributes 1.
 
-## Q12. Find the sum of digits of a number
-**Difficulty:** Easy. **Statement:** Print the sum of decimal digits, ignoring a negative sign. **Input:** Signed integer n. **Output:** Nonnegative digit sum. **Sample input:** `-508` **Sample output:** `13`. **Constraints:** |n|≤10^18.
-Repeatedly take the last digit.
+**Sample input**
+```
+145
+```
+**Output**
+```
+Strong
+```
+
+## 12. Sum of Digits
+
+**Input:** One integer N  
+**Logic:** Take the last digit with % 10, then remove it with / 10.
+
 ```java
 import java.util.*;
+
 public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);long n=Math.abs(s.nextLong()),sum=0;while(n>0){sum+=n%10;n/=10;}System.out.println(sum);}
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        long sum = 0;
+        for (long t = Math.abs(n); t > 0; t /= 10) sum += t % 10;
+        System.out.println(sum);
+    }
 }
 ```
-**Dry run:** 8+0+5=13. **Complexity:** O(d), O(1). **Edges:** 0 gives 0.
 
-## Q13. Reverse a number
-**Difficulty:** Easy. **Statement:** Reverse decimal digits, preserving the sign; leading zeros in the reversed result disappear. **Input:** Signed integer. **Output:** Reversed value. **Sample input:** `-120` **Sample output:** `-21`. **Constraints:** absolute input≤10^9.
-Accumulate last digits into a result.
+**Sample input**
+```
+9875
+```
+**Output**
+```
+29
+```
+
+## 13. Reverse a Number
+
+**Input:** One integer N  
+**Logic:** Build the result digit by digit. Sign is kept; leading zeros drop (1200 → 21).
+
 ```java
 import java.util.*;
+
 public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);long n=s.nextLong(),x=Math.abs(n),r=0;while(x>0){r=r*10+x%10;x/=10;}System.out.println(n<0?-r:r);}
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        long rev = 0;
+        for (long t = n; t != 0; t /= 10) rev = rev * 10 + t % 10;
+        System.out.println(rev);
+    }
 }
 ```
-**Dry run:** 120 becomes 21; sign is restored. **Complexity:** O(d), O(1). **Edges:** 0; trailing zeros; stated bound avoids overflow.
 
-## Q14. Count the number of digits
-**Difficulty:** Easy. **Statement:** Print the number of digits in the absolute decimal representation; zero has one digit. **Input:** Signed n. **Output:** Count. **Sample input:** `-902` **Sample output:** `3`. **Constraints:** |n|≤10^18.
-Divide by ten until no digits remain.
+**Sample input**
+```
+1200
+```
+**Output**
+```
+21
+```
+
+## 14. Count Digits
+
+**Input:** One integer N  
+**Logic:** do-while makes 0 count as 1 digit.
+
 ```java
 import java.util.*;
+
 public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);long n=Math.abs(s.nextLong());int c=0;do{c++;n/=10;}while(n>0);System.out.println(c);}
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        int count = 0;
+        do {
+            count++;
+            n /= 10;
+        } while (n != 0);
+        System.out.println(count);
+    }
 }
 ```
-**Dry run:** 902 is divided three times. **Complexity:** O(d), O(1). **Edges:** zero counts as one.
 
-## Q15. Find factorial of a number
-**Difficulty:** Easy. **Statement:** Print n! for nonnegative n. **Input:** n. **Output:** Exact factorial. **Sample input:** `5` **Sample output:** `120`. **Constraints:** 0≤n≤100.
-Use BigInteger so the full stated range is exact.
-```java
-import java.util.*;import java.math.*;
-public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);int n=s.nextInt();BigInteger f=BigInteger.ONE;for(int i=2;i<=n;i++)f=f.multiply(BigInteger.valueOf(i));System.out.println(f);}
-}
+**Sample input**
 ```
-**Dry run:** Start at 1, multiply by 2,3,4,5 to get 120. **Complexity:** O(n) multiplications, O(n log n) result bits. **Edges:** 0! = 1.
-
-## Q16. Find the Nth Fibonacci number
-**Difficulty:** Easy. **Statement:** Use F0=0, F1=1 and print Fn. **Input:** n. **Output:** Fn. **Sample input:** `7` **Sample output:** `13`. **Constraints:** 0≤n≤92.
-Iteratively keep the previous two terms.
-```java
-import java.util.*;
-public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);int n=s.nextInt();long a=0,b=1;for(int i=0;i<n;i++){long t=a+b;a=b;b=t;}System.out.println(a);}
-}
+100200
 ```
-**Dry run:** F0..F7 = 0,1,1,2,3,5,8,13. **Complexity:** O(n), O(1). **Edges:** n=0 or 1; n≤92 fits long.
-
-## Q17. Check whether a number is a power of 2
-**Difficulty:** Easy. **Statement:** Print Yes if positive n is a power of two. **Input:** Signed integer n. **Output:** label. **Sample input:** `64` **Sample output:** `Yes`. **Constraints:** signed 64-bit.
-A positive power of two has exactly one set bit.
-```java
-import java.util.*;
-public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);long n=s.nextLong();System.out.println(n>0&&(n&(n-1))==0?"Yes":"No");}
-}
+**Output**
 ```
-**Dry run:** 64 is binary 1000000; 64 & 63 is zero. **Complexity:** O(1), O(1). **Edges:** zero and negatives are not powers.
+6
+```
 
-## Q18. Find all divisors of a number
-**Difficulty:** Easy. **Statement:** Print all positive divisors in ascending order. **Input:** Positive n. **Output:** Space-separated divisors. **Sample input:** `12` **Sample output:** `1 2 3 4 6 12`. **Constraints:** 1≤n≤10^12.
-Collect small divisors ascending and paired divisors descending, then join.
+## 15. Factorial
+
+**Input:** One integer N (N ≥ 0)  
+**Logic:** BigInteger, because long overflows after 20!.
+
 ```java
 import java.util.*;
+import java.math.BigInteger;
+
 public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);long n=s.nextLong();ArrayList<Long>a=new ArrayList<>(),b=new ArrayList<>();for(long d=1;d<=n/d;d++)if(n%d==0){a.add(d);if(d!=n/d)b.add(n/d);}Collections.reverse(b);a.addAll(b);StringJoiner o=new StringJoiner(" ");for(long x:a)o.add(""+x);System.out.println(o);}
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (n < 0) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        BigInteger f = BigInteger.ONE;
+        for (long i = 2; i <= n; i++) f = f.multiply(BigInteger.valueOf(i));
+        System.out.println(f);
+    }
 }
 ```
-**Dry run:** Small divisors 1,2,3; paired values 12,6,4 are reversed and appended. **Complexity:** O(√n), O(number of divisors). **Edges:** n=1.
 
-## Q19. Check whether two numbers are coprime
-**Difficulty:** Easy. **Statement:** Print Yes if the absolute values have GCD 1. **Input:** Two integers. **Output:** label. **Sample input:** `14 25` **Sample output:** `Yes`. **Constraints:** absolute values≤10^18.
-Use Euclid's algorithm; coprime means gcd equals one.
+**Sample input**
+```
+25
+```
+**Output**
+```
+15511210043330985984000000
+```
+
+## 16. Nth Fibonacci
+
+**Input:** One integer N (starting F(0)=0, F(1)=1)  
+**Logic:** Keep only the last two terms.
+
 ```java
 import java.util.*;
+import java.math.BigInteger;
+
 public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);long a=Math.abs(s.nextLong()),b=Math.abs(s.nextLong());while(b!=0){long t=a%b;a=b;b=t;}System.out.println(a==1?"Yes":"No");}
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (n < 0) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        BigInteger a = BigInteger.ZERO, b = BigInteger.ONE;
+        for (long i = 0; i < n; i++) {
+            BigInteger c = a.add(b);
+            a = b;
+            b = c;
+        }
+        System.out.println(a);
+    }
 }
 ```
-**Dry run:** gcd(14,25)=1. **Complexity:** O(log min), O(1). **Edges:** zero with ±1 is coprime; (0,0) is not.
 
-## Q20. Generate numbers satisfying multiple conditions in a range
-**Difficulty:** Medium. **Statement:** Print numbers in [L,R] divisible by A or B, but not both. **Input:** L R A B, with positive A,B. **Output:** Matching numbers ascending, or an empty line. **Sample input:** `1 20 3 5` **Sample output:** `3 6 9 12 18`. **Constraints:** -10^6≤L≤R≤10^6; 1≤A,B≤10^6. **Assumption:** “Multiple conditions” is interpreted as exclusive divisibility by either divisor.
-Check both divisibility predicates for each number.
+**Sample input**
+```
+10
+```
+**Output**
+```
+55
+```
+
+## 17. Power of 2
+
+**Input:** One integer N  
+**Logic:** A power of 2 has one set bit, so N & (N-1) is 0.
+
 ```java
 import java.util.*;
+
 public class Main {
-  public static void main(String[] z){Scanner s=new Scanner(System.in);int l=s.nextInt(),r=s.nextInt(),a=s.nextInt(),b=s.nextInt();StringJoiner o=new StringJoiner(" ");for(int x=l;x<=r;x++){boolean da=x%a==0,db=x%b==0;if(da^db)o.add(""+x);}System.out.println(o);}
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        System.out.println(n > 0 && (n & (n - 1)) == 0 ? "Yes" : "No");
+    }
 }
 ```
-**Dry run:** In 1..20, multiples of 3 excluding multiples of 5 are emitted. **Complexity:** O(R−L+1), O(output). **Edges:** no matches; negative range values; A=B yields no matches.
+
+**Sample input**
+```
+64
+```
+**Output**
+```
+Yes
+```
+
+## 18. All Divisors
+
+**Input:** One integer N (N > 0)  
+**Logic:** Divisors come in pairs (i, N/i), so loop only to √N.
+
+```java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (n <= 0) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        List<Long> small = new ArrayList<>();
+        List<Long> big = new ArrayList<>();
+        for (long i = 1; i <= n / i; i++) {
+            if (n % i == 0) {
+                small.add(i);
+                if (i != n / i) big.add(n / i);
+            }
+        }
+        Collections.reverse(big);
+        small.addAll(big);
+        StringBuilder sb = new StringBuilder();
+        for (long d : small) sb.append(d).append(" ");
+        System.out.println(sb.toString().trim());
+    }
+}
+```
+
+**Sample input**
+```
+36
+```
+**Output**
+```
+1 2 3 4 6 9 12 18 36
+```
+
+## 19. Coprime Check
+
+**Input:** Two integers A B  
+**Logic:** Coprime means GCD is 1.
+
+```java
+import java.util.*;
+
+public class Main {
+    static long gcd(long a, long b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b != 0) {
+            long r = a % b;
+            a = b;
+            b = r;
+        }
+        return a;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long m = sc.nextLong();
+        System.out.println(gcd(n, m) == 1 ? "Coprime" : "Not Coprime");
+    }
+}
+```
+
+**Sample input**
+```
+8 15
+```
+**Output**
+```
+Coprime
+```
+
+## 20. Numbers Satisfying Multiple Conditions
+
+**Input:** Two integers L R  
+**Logic:** Example conditions: prime AND palindrome. Change only the `if` line for other conditions.
+
+```java
+import java.util.*;
+
+public class Main {
+    static boolean isPrime(long x) {
+        if (x < 2) return false;
+        for (long i = 2; i <= x / i; i++) {
+            if (x % i == 0) return false;
+        }
+        return true;
+    }
+
+    static boolean isPalindrome(long x) {
+        long rev = 0;
+        for (long t = x; t > 0; t /= 10) rev = rev * 10 + t % 10;
+        return x >= 0 && rev == x;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long n = sc.nextLong();
+        if (!sc.hasNextLong()) {
+            System.out.println("Invalid Input");
+            return;
+        }
+        long m = sc.nextLong();
+        long low = Math.min(n, m), high = Math.max(n, m);
+        StringBuilder sb = new StringBuilder();
+        for (long i = low; i <= high; i++) {
+            if (isPrime(i) && isPalindrome(i)) sb.append(i).append(" ");
+        }
+        System.out.println(sb.length() == 0 ? "None" : sb.toString().trim());
+    }
+}
+```
+
+**Sample input**
+```
+1 200
+```
+**Output**
+```
+2 3 5 7 11 101 131 151 181 191
+```
+
+## Quick revision
+
+- Digits: `n % 10` gets the last digit, `n / 10` removes it.
+- Factors: loop `i <= n / i`.
+- GCD: Euclid. LCM: `a / gcd * b`.
+- Use `long` by default and `BigInteger` for factorials and large Fibonacci terms.
