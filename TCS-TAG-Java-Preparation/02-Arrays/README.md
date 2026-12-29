@@ -1,5 +1,41 @@
 # TCS TAG: Arrays (Java 21), 21-48
 
+**Question range:** Q21–Q48  
+**Priority:** Very High  
+**Language:** Java 21
+
+## Questions
+
+- [21. Largest and smallest element](#21-largest-and-smallest-element)
+- [22. Second-largest element](#22-second-largest-element)
+- [23. Second-smallest element](#23-second-smallest-element)
+- [24. Sum and average](#24-sum-and-average)
+- [25. Reverse an array](#25-reverse-an-array)
+- [26. Sort ascending and descending](#26-sort-ascending-and-descending)
+- [27. Remove duplicates (sorted output)](#27-remove-duplicates-sorted-output)
+- [28. Find duplicates](#28-find-duplicates)
+- [29. Frequency of each element](#29-frequency-of-each-element)
+- [30. Missing number](#30-missing-number)
+- [31. Element appearing once](#31-element-appearing-once)
+- [32. Majority element](#32-majority-element)
+- [33. Move zeros to the end](#33-move-zeros-to-the-end)
+- [34. Move negatives to one side](#34-move-negatives-to-one-side)
+- [35. Separate even and odd](#35-separate-even-and-odd)
+- [36. Merge two sorted arrays](#36-merge-two-sorted-arrays)
+- [37. Intersection of two arrays](#37-intersection-of-two-arrays)
+- [38. Union of two arrays](#38-union-of-two-arrays)
+- [39. Pairs with target sum](#39-pairs-with-target-sum)
+- [40. Triplets with target sum](#40-triplets-with-target-sum)
+- [41. Maximum subarray sum (Kadane)](#41-maximum-subarray-sum-kadane)
+- [42. Equilibrium index (0-based)](#42-equilibrium-index-0-based)
+- [43. Leaders in an array](#43-leaders-in-an-array)
+- [44. Product except self](#44-product-except-self)
+- [45. Maximum difference](#45-maximum-difference)
+- [46. Rotate right by K](#46-rotate-right-by-k)
+- [47. Longest consecutive sequence](#47-longest-consecutive-sequence)
+- [48. Maximum sum subarray of size K](#48-maximum-sum-subarray-of-size-k)
+
+
 **Input:** `n`, then `n` integers, unless a question says otherwise. Only `main` is `static`.
 
 ## 21. Largest and smallest element
@@ -1163,3 +1199,8 @@ public class Main {
 ```
 9
 ```
+
+---
+
+[Back to the preparation guide](../README.md)
+

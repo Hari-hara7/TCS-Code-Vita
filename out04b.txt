@@ -1,0 +1,109 @@
+# TCS TAG – Sorting and Searching: 14 C++ Programs
+
+---
+
+## 68. Implement Bubble Sort
+
+**Approach:** Compare adjacent elements and swap them if they are in the wrong order.
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                swap(a[j], a[j + 1]);
+            }
+        }
+    }
+    for (int x : a)
+        cout << x << " ";
+    return 0;
+}
+```
+
+**Time:** O(N²)
+
+## 69. Implement Selection Sort
+
+**Approach:** Find the smallest element and place it at the correct position.
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+    for (int i = 0; i < n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j < n; j++) {
+            if (a[j] < a[minIndex])
+                minIndex = j;
+        }
+        swap(a[i], a[minIndex]);
+    }
+    for (int x : a)
+        cout << x << " ";
+    return 0;
+}
+```
+
+**Time:** O(N²)
+
+## 70. Implement Insertion Sort
+
+**Approach:** Take one element and insert it into its correct position in the sorted portion.
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+    for (int i = 1; i < n; i++) {
+        int key = a[i];
+        int j = i - 1;
+        while (j >= 0 && a[j] > key) {
+            a[j + 1] = a[j];
+            j--;
+        }
+        a[j + 1] = key;
+    }
+    for (int x : a)
+        cout << x << " ";
+    return 0;
+}
+```
+
+**Time:** O(N²), best case O(N).
+
+## 71. Implement Merge Sort
+
+**Approach:** Divide the array into smaller parts, sort them and merge them.
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+void merge(vector<int>& a, int left, int mid, int right) {
+    vector<int> temp;
+    int i = left;
+    int j = mid + 1;
+    while (i <= mid && j <= right) {
+        if (a[i] < a[j])
+           

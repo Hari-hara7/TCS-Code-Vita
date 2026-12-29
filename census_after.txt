@@ -1,0 +1,58 @@
+=== .\README.md
+   U+2014 '—' x1
+=== .\TCS-TAG-Java-Preparation\README.md
+   U+2013 '–' x12
+=== .\TCS-TAG-Java-Preparation\01-Basic-Mathematics-and-Number-Theory\README.md
+   U+221A '√' x2
+   U+2265 '≥' x2
+   U+2013 '–' x1
+   U+00D7 '×' x1
+   U+2192 '→' x1
+=== .\TCS-TAG-Java-Preparation\02-Arrays\README.md
+   U+2013 '–' x1
+=== .\TCS-TAG-Java-Preparation\03-Strings\README.md
+   U+2013 '–' x1
+=== .\TCS-TAG-Java-Preparation\04-Sorting-and-Searching\68-81-Sorting-and-Searching-Cpp.md
+   U+2192 '→' x7
+   U+00B2 '²' x4
+   U+2013 '–' x3
+   U+00B7 '·' x3
+   U+2190 '←' x1
+=== .\TCS-TAG-Java-Preparation\04-Sorting-and-Searching\README.md
+   U+2013 '–' x1
+   U+2014 '—' x1
+=== .\TCS-TAG-Java-Preparation\05-Two-Pointers-and-Sliding-Window\82-94-Two-Pointers-and-Sliding-Window-Cpp.md
+   U+00B2 '²' x1
+=== .\TCS-TAG-Java-Preparation\05-Two-Pointers-and-Sliding-Window\README.md
+   U+2013 '–' x1
+   U+2014 '—' x1
+=== .\TCS-TAG-Java-Preparation\06-Hashing-and-Maps\95-105-Hashing-and-Maps.md
+   U+00D7 '×' x2
+   U+2014 '—' x1
+   U+2013 '–' x1
+=== .\TCS-TAG-Java-Preparation\06-Hashing-and-Maps\README.md
+   U+2013 '–' x1
+   U+2014 '—' x1
+=== .\TCS-TAG-Java-Preparation\07-Recursion-and-Backtracking\106-120-Recursion-and-Backtracking.md
+   U+207F 'ⁿ' x9
+   U+00D7 '×' x6
+   U+00B2 '²' x2
+   U+2099 'ₙ' x2
+=== .\TCS-TAG-Java-Preparation\07-Recursion-and-Backtracking\README.md
+   U+2013 '–' x1
+   U+2014 '—' x1
+=== .\TCS-TAG-Java-Preparation\08-Greedy-Algorithms\125-139-Greedy-Algorithms.md
+   U+00D7 '×' x3
+   U+2013 '–' x1
+   U+2019 '’' x1
+=== .\TCS-TAG-Java-Preparation\08-Greedy-Algorithms\README.md
+   U+2013 '–' x1
+   U+2014 '—' x1
+=== .\TCS-TAG-Java-Preparation\09-Dynamic-Programming\README.md
+   U+2013 '–' x1
+=== .\TCS-TAG-Java-Preparation\10-Matrix-and-2D-Arrays\README.md
+   U+2013 '–' x1
+=== .\TCS-TAG-Java-Preparation\11-Implementation-and-Simulation\README.md
+   U+2013 '–' x1
+=== .\TCS-TAG-Java-Preparation\12-High-Priority-TAG-Specific\README.md
+   U+2013 '–' x1

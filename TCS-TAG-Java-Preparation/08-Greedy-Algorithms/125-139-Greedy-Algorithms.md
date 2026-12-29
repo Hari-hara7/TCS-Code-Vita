@@ -1,8 +1,12 @@
-﻿Let's go bro! Now Q125â€“139: Greedy Algorithms in Java 21.
-8. Greedy Algorithms
-Q2 priority: Very High
-Q125. Activity Selection Problem
-Approach: Select the activity that finishes earliest, then choose the next activity that starts after it finishes.
+# Let's go bro! Now Q125–139: Greedy Algorithms in Java 21.
+
+---
+
+## Q125. Activity Selection Problem
+
+**Approach:** Select the activity that finishes earliest, then choose the next activity that starts after it finishes.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -35,13 +39,23 @@ public class Main {
         System.out.println("Maximum activities: " + count);
     }
 }
+```
 
+**Output:**
 
-Output: Maximum activities: 4
-- Time: O(n log n)
-- Space: O(n)
-Q126. Fractional Knapsack
-Approach: Select items with the highest value-to-weight ratio first. Fractions of items are allowed.
+```text
+Maximum activities: 4
+```
+
+**Time:** O(n log n)
+
+**Space:** O(n)
+
+## Q126. Fractional Knapsack
+
+**Approach:** Select items with the highest value-to-weight ratio first. Fractions of items are allowed.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -84,13 +98,23 @@ public class Main {
         System.out.println("Maximum value: " + totalValue);
     }
 }
+```
 
+**Output:**
 
-Output: Maximum value: 240.0
-- Time: O(n log n)
-- Space: O(n)
-Q127. Minimum Number of Coins Required
-Approach: Select the largest possible coin first.
+```text
+Maximum value: 240.0
+```
+
+**Time:** O(n log n)
+
+**Space:** O(n)
+
+## Q127. Minimum Number of Coins Required
+
+**Approach:** Select the largest possible coin first.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -114,22 +138,30 @@ public class Main {
         System.out.println("Minimum coins: " + count);
     }
 }
+```
 
+**Output:**
 
-Output:
+```text
 Coin: 50
 Coin: 20
 Coin: 20
 Coin: 2
 Coin: 1
 Minimum coins: 5
+```
 
+**Time:** O(amount × number of coin types) in this implementation
 
-- Time: O(amount Ã— number of coin types) in this implementation
-- Space: O(1)
-Important: Greedy does not always give the minimum number of coins for arbitrary denominations. For example, coins {1, 3, 4} and amount 6 need two coins (3 + 3), whereas greedy chooses 4 + 1 + 1.
-Q128. Job Sequencing with Deadlines
-Approach: Sort jobs by profit and schedule each job in the latest available slot before its deadline.
+**Space:** O(1)
+
+**Important:** Greedy does not always give the minimum number of coins for arbitrary denominations. For example, coins {1, 3, 4} and amount 6 need two coins (3 + 3), whereas greedy chooses 4 + 1 + 1.
+
+## Q128. Job Sequencing with Deadlines
+
+**Approach:** Sort jobs by profit and schedule each job in the latest available slot before its deadline.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -175,17 +207,24 @@ public class Main {
         System.out.println("Total profit: " + totalProfit);
     }
 }
+```
 
+**Output:**
 
-Output:
+```text
 Jobs completed: 3
 Total profit: 142
+```
 
+**Time:** O(n log n + n × D), where D is maximum deadline
 
-- Time: O(n log n + n Ã— D), where D is maximum deadline
-- Space: O(n + D)
-Q129. Minimum Platforms Required for Trains
-Approach: Sort arrival and departure times separately and track how many trains are at the station simultaneously.
+**Space:** O(n + D)
+
+## Q129. Minimum Platforms Required for Trains
+
+**Approach:** Sort arrival and departure times separately and track how many trains are at the station simultaneously.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -220,13 +259,23 @@ public class Main {
         System.out.println("Minimum platforms: " + maxPlatforms);
     }
 }
+```
 
+**Output:**
 
-Output: Minimum platforms: 3
-- Time: O(n log n)
-- Space: O(1) auxiliary, excluding sorting
-Q130. Assign Cookies to Children
-Approach: Sort childrenâ€™s greed factors and cookie sizes. Give the smallest suitable cookie to each child.
+```text
+Minimum platforms: 3
+```
+
+**Time:** O(n log n)
+
+**Space:** O(1) auxiliary, excluding sorting
+
+## Q130. Assign Cookies to Children
+
+**Approach:** Sort children’s greed factors and cookie sizes. Give the smallest suitable cookie to each child.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -251,13 +300,23 @@ public class Main {
         System.out.println("Happy children: " + i);
     }
 }
+```
 
+**Output:**
 
-Output: Happy children: 1
-- Time: O(n log n + m log m)
-- Space: O(1) auxiliary, excluding sorting
-Q131. Maximum Meetings in One Room
-Approach: Sort meetings by ending time and select meetings that do not overlap.
+```text
+Happy children: 1
+```
+
+**Time:** O(n log n + m log m)
+
+**Space:** O(1) auxiliary, excluding sorting
+
+## Q131. Maximum Meetings in One Room
+
+**Approach:** Sort meetings by ending time and select meetings that do not overlap.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -290,14 +349,25 @@ public class Main {
         System.out.println("Maximum meetings: " + count);
     }
 }
+```
 
+**Output:**
 
-Output: Maximum meetings: 4
-- Time: O(n log n)
-- Space: O(n)
-Note: This version uses the convention that a meeting starting exactly when another ends is considered overlapping.
-Q132. Minimum Number of Jumps to Reach the End
-Approach: Track the farthest reachable index and the number of jumps available within the current range.
+```text
+Maximum meetings: 4
+```
+
+**Time:** O(n log n)
+
+**Space:** O(n)
+
+**Note:** This version uses the convention that a meeting starting exactly when another ends is considered overlapping.
+
+## Q132. Minimum Number of Jumps to Reach the End
+
+**Approach:** Track the farthest reachable index and the number of jumps available within the current range.
+
+```java
 public class Main {
     public static void main(String[] args) {
         int[] arr = {2, 3, 1, 1, 4};
@@ -323,13 +393,23 @@ public class Main {
         System.out.println("Minimum jumps: " + jumps);
     }
 }
+```
 
+**Output:**
 
-Output: Minimum jumps: 2
-- Time: O(n)
-- Space: O(1)
-Q133. Jump Game
-Approach: Maintain the farthest index that can be reached.
+```text
+Minimum jumps: 2
+```
+
+**Time:** O(n)
+
+**Space:** O(1)
+
+## Q133. Jump Game
+
+**Approach:** Maintain the farthest index that can be reached.
+
+```java
 public class Main {
     public static void main(String[] args) {
         int[] arr = {3, 2, 1, 0, 4};
@@ -353,13 +433,23 @@ public class Main {
         System.out.println("Cannot reach end");
     }
 }
+```
 
+**Output:**
 
-Output: Cannot reach end
-- Time: O(n)
-- Space: O(1)
-Q134. Maximum Profit from Buying and Selling Stocks
-Approach: Find the minimum buying price so far and calculate the profit at each day.
+```text
+Cannot reach end
+```
+
+**Time:** O(n)
+
+**Space:** O(1)
+
+## Q134. Maximum Profit from Buying and Selling Stocks
+
+**Approach:** Find the minimum buying price so far and calculate the profit at each day.
+
+```java
 public class Main {
     public static void main(String[] args) {
         int[] prices = {7, 1, 5, 3, 6, 4};
@@ -378,14 +468,25 @@ public class Main {
         System.out.println("Maximum profit: " + maxProfit);
     }
 }
+```
 
+**Output:**
 
-Output: Maximum profit: 5
-- Time: O(n)
-- Space: O(1)
-Assumption: Only one buy and one sell transaction are allowed.
-Q135. Find the Minimum Number of Operations to Equalize an Array
-Approach: For an array where one operation increases or decreases one element by 1, make every element equal to the median.
+```text
+Maximum profit: 5
+```
+
+**Time:** O(n)
+
+**Space:** O(1)
+
+**Assumption:** Only one buy and one sell transaction are allowed.
+
+## Q135. Find the Minimum Number of Operations to Equalize an Array
+
+**Approach:** For an array where one operation increases or decreases one element by 1, make every element equal to the median.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -405,13 +506,23 @@ public class Main {
         System.out.println("Minimum operations: " + operations);
     }
 }
+```
 
+**Output:**
 
-Output: Minimum operations: 6
-- Time: O(n log n)
-- Space: O(1) auxiliary, excluding sorting
-Q136. Minimum Cost to Connect Ropes
-Approach: Always connect the two shortest ropes first using a PriorityQueue.
+```text
+Minimum operations: 6
+```
+
+**Time:** O(n log n)
+
+**Space:** O(1) auxiliary, excluding sorting
+
+## Q136. Minimum Cost to Connect Ropes
+
+**Approach:** Always connect the two shortest ropes first using a PriorityQueue.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -440,13 +551,23 @@ public class Main {
         System.out.println("Minimum cost: " + totalCost);
     }
 }
+```
 
+**Output:**
 
-Output: Minimum cost: 29
-- Time: O(n log n)
-- Space: O(n)
-Q137. Select Items to Achieve a Target with Minimum Cost
-Approach: For this example, each item has a cost and a contribution. Select the cheapest items first. Contributions can be used fractionally.
+```text
+Minimum cost: 29
+```
+
+**Time:** O(n log n)
+
+**Space:** O(n)
+
+## Q137. Select Items to Achieve a Target with Minimum Cost
+
+**Approach:** For this example, each item has a cost and a contribution. Select the cheapest items first. Contributions can be used fractionally.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -489,14 +610,25 @@ public class Main {
         }
     }
 }
+```
 
+**Output:**
 
-Output: Minimum cost: 180.0
-- Time: O(n log n)
-- Space: O(n)
-Important: This solution assumes fractional selection is allowed. If items must be selected completely, it becomes a different problem and greedy may not work.
-Q138. Schedule Tasks to Minimize Total Penalty
-Approach: Schedule jobs with higher penalty first when all jobs take one unit of time and have deadlines.
+```text
+Minimum cost: 180.0
+```
+
+**Time:** O(n log n)
+
+**Space:** O(n)
+
+**Important:** This solution assumes fractional selection is allowed. If items must be selected completely, it becomes a different problem and greedy may not work.
+
+## Q138. Schedule Tasks to Minimize Total Penalty
+
+**Approach:** Schedule jobs with higher penalty first when all jobs take one unit of time and have deadlines.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -545,14 +677,25 @@ public class Main {
         );
     }
 }
+```
 
+**Output:**
 
-Output: Minimum total penalty: 44
-- Time: O(n log n + n Ã— D)
-- Space: O(n + D)
-Assumption: Every task takes one unit of time. Penalty is incurred if a task misses its deadline.
-Q139. Maximum Number of Activities Within a Time Limit
-Approach: Sort activities by duration and select the shortest activities that fit within the available time.
+```text
+Minimum total penalty: 44
+```
+
+**Time:** O(n log n + n × D)
+
+**Space:** O(n + D)
+
+**Assumption:** Every task takes one unit of time. Penalty is incurred if a task misses its deadline.
+
+## Q139. Maximum Number of Activities Within a Time Limit
+
+**Approach:** Sort activities by duration and select the shortest activities that fit within the available time.
+
+```java
 import java.util.*;
 
 public class Main {
@@ -578,8 +721,14 @@ public class Main {
         System.out.println("Maximum activities: " + count);
     }
 }
+```
 
+**Output:**
 
-Output: Maximum activities: 3
-- Time: O(n log n)
-- Space: O(1) auxiliary, excluding sorting
+```text
+Maximum activities: 3
+```
+
+**Time:** O(n log n)
+
+**Space:** O(1) auxiliary, excluding sorting

@@ -1,0 +1,84 @@
+# TCS TAG – Sorting and Searching: 14 C++ Programs
+
+68. Implement Bubble Sort
+Compare adjacent elements and swap them if they are in the wrong order.
+Compare 5 and 2 → swap
+Scan → left to right: positions 1–7Fixed suffix grows ← from the right edge
+Pass 1Comparison 1 of 61 swap
+2
+5
+7
+1
+6
+3
+4
+1
+2
+3
+4
+5
+6
+7
+Swap
+Result: 2, 5; 5 moves one place right
+Sorting step
+ShufflePlayStepFinish pass
+Give feedback
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                swap(a[j], a[j + 1]);
+            }
+        }
+    }
+    for (int x : a)
+        cout << x << " ";
+    return 0;
+}
+Time: O(N²)
+69. Implement Selection Sort
+Find the smallest element and place it at the correct position.
+Pass 1: scan the unsorted suffix
+Comparison 1 of 7 comparisons0 sortedMinimum 6Comparing 3
+6
+3
+8
+2
+7
+1
+5
+4
+1
+2
+3
+4
+5
+6
+7
+8
+Compare 3 with 6; the bars stay fixed while this pass scans
+Drag to inspect
+Shuffle + restartPlay throughStep onceFinish this pass
+Give feedback
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+    for (int i = 0; i < n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j < n; j++) {
+            if (a[j] < a

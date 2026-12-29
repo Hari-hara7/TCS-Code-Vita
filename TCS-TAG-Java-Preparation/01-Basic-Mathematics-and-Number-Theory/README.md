@@ -1,4 +1,32 @@
-# TCS TGA Prep: Basic Maths and Number Theory (Java)
+# TCS TAG Preparation: Basic Maths and Number Theory (Java)
+
+**Question range:** Q1–Q20  
+**Priority:** High  
+**Language:** Java 21
+
+## Questions
+
+- [1. Check Prime](#1-check-prime)
+- [2. Primes in a Range](#2-primes-in-a-range)
+- [3. Distinct Prime Factors](#3-distinct-prime-factors)
+- [4. Prime Factorization (Ascending)](#4-prime-factorization-ascending)
+- [5. GCD of Two Numbers](#5-gcd-of-two-numbers)
+- [6. LCM of Two Numbers](#6-lcm-of-two-numbers)
+- [7. GCD and LCM of an Array](#7-gcd-and-lcm-of-an-array)
+- [8. Perfect Number](#8-perfect-number)
+- [9. Armstrong Number](#9-armstrong-number)
+- [10. Palindrome Number](#10-palindrome-number)
+- [11. Strong Number](#11-strong-number)
+- [12. Sum of Digits](#12-sum-of-digits)
+- [13. Reverse a Number](#13-reverse-a-number)
+- [14. Count Digits](#14-count-digits)
+- [15. Factorial](#15-factorial)
+- [16. Nth Fibonacci](#16-nth-fibonacci)
+- [17. Power of 2](#17-power-of-2)
+- [18. All Divisors](#18-all-divisors)
+- [19. Coprime Check](#19-coprime-check)
+- [20. Numbers Satisfying Multiple Conditions](#20-numbers-satisfying-multiple-conditions)
+
 
 **Format used:** class `Main`, `Scanner` input, no prompt messages, output only the answer. Check the class name and output text shown in your test, and match them exactly.
 
@@ -829,3 +857,8 @@ public class Main {
 - Factors: loop `i <= n / i`.
 - GCD: Euclid. LCM: `a / gcd * b`.
 - Use `long` by default and `BigInteger` for factorials and large Fibonacci terms.
+
+---
+
+[Back to the preparation guide](../README.md)
+

@@ -1,61 +1,12 @@
-﻿TCS TAG â€“ Sorting and Searching: 14 C++ Programs
-68. Implement Bubble Sort
-Compare adjacent elements and swap them if they are in the wrong order.
-Compare 5 and 2 â†’ swap
-Scan â†’ left to right: positions 1â€“7Fixed suffix grows â† from the right edge
-Pass 1Comparison 1 of 61 swap
+# TCS TAG – Sorting and Searching: 14 C++ Programs
 
+---
 
+## 68. Implement Bubble Sort
 
-2
+**Approach:** Compare adjacent elements and swap them if they are in the wrong order.
 
-5
-
-7
-
-1
-
-6
-
-3
-
-4
-
-
-1
-2
-3
-4
-5
-6
-7
-
-
-
-
-
-
-
-
-
-
-Swap
-Result: 2, 5; 5 moves one place right
-
-Sorting step
-
-
-
-
-ShufflePlayStepFinish pass
-
-
-
-
-
-
-Give feedback
-
+```cpp
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -82,64 +33,15 @@ int main() {
 
     return 0;
 }
+```
 
+**Time:** O(N²)
 
-Time: O(NÂ²)
-69. Implement Selection Sort
-Find the smallest element and place it at the correct position.
-Pass 1: scan the unsorted suffix
-Comparison 1 of 7 comparisons0 sortedMinimum 6Comparing 3
+## 69. Implement Selection Sort
 
+**Approach:** Find the smallest element and place it at the correct position.
 
-6
-
-3
-
-8
-
-2
-
-7
-
-1
-
-5
-
-4
-
-
-1
-2
-3
-4
-5
-6
-7
-8
-
-
-
-
-
-
-
-
-
-Compare 3 with 6; the bars stay fixed while this pass scans
-
-Drag to inspect
-
-
-
-Shuffle + restartPlay throughStep onceFinish this pass
-
-
-
-
-
-
-Give feedback
-
+```cpp
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -169,62 +71,15 @@ int main() {
 
     return 0;
 }
+```
 
+**Time:** O(N²)
 
-Time: O(NÂ²)
-70. Implement Insertion Sort
-Take one element and insert it into its correct position in the sorted portion.
-Start with one sorted value
-Pass 1 of 61 sorted
-Sorted prefix
+## 70. Implement Insertion Sort
 
+**Approach:** Take one element and insert it into its correct position in the sorted portion.
 
-
-7
-
-3
-
-8
-
-2
-
-6
-
-4
-
-5
-
-
-1
-2
-3
-4
-5
-6
-7
-
-
-
-
-
-
-
-
-
-
-Insertion step
-
-
-
-
-ShufflePlayStepFinish pass
-
-
-
-
-
-Give feedback
-
+```cpp
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -255,40 +110,15 @@ int main() {
 
     return 0;
 }
+```
 
+**Time:** O(N²), best case O(N).
 
-Time: O(NÂ²), best case O(N).
-71. Implement Merge Sort
-Divide the array into smaller parts, sort them and merge them.
-381227439311825
+## 71. Implement Merge Sort
 
+**Approach:** Divide the array into smaller parts, sort them and merge them.
 
-
-
-
-
-
-Divide Â· 0 comparisons
-The values begin in their original order.
-
-Merge step
-
-
-
-8 Â· even7 Â· uneven
-
-
-
-
-
-Shuffle and restart
-
-
-
-
-
-Give feedback
-
+```cpp
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -315,40 +145,15 @@ void merge(vector<int>& a, int left, int mid, int right) {
     for (int k = 0; k < temp.size(); k++)
         a[left + k] = temp[k];
 }
+```
 
-void mergeSort(vector<int>& a, int left, int right) {
-    if (left >= right)
-        return;
+**Time:** O(N log N)
 
-    int mid = left + (right - left) / 2;
+## 72. Implement Quick Sort
 
-    mergeSort(a, left, mid);
-    mergeSort(a, mid + 1, right);
+**Approach:** Choose a pivot and place smaller elements on the left and larger elements on the right.
 
-    merge(a, left, mid, right);
-}
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> a(n);
-
-    for (int i = 0; i < n; i++)
-        cin >> a[i];
-
-    mergeSort(a, 0, n - 1);
-
-    for (int x : a)
-        cout << x << " ";
-
-    return 0;
-}
-
-
-Time: O(N log N)
-72. Implement Quick Sort
-Choose a pivot and place smaller elements on the left and larger elements on the right.
+```cpp
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -369,37 +174,15 @@ int partition(vector<int>& a, int low, int high) {
 
     return i + 1;
 }
+```
 
-void quickSort(vector<int>& a, int low, int high) {
-    if (low < high) {
-        int p = partition(a, low, high);
+**Time:** Average O(N log N), worst O(N²).
 
-        quickSort(a, low, p - 1);
-        quickSort(a, p + 1, high);
-    }
-}
+## 73. Implement Linear Search
 
-int main() {
-    int n;
-    cin >> n;
+**Approach:** Check each element one by one.
 
-    vector<int> a(n);
-
-    for (int i = 0; i < n; i++)
-        cin >> a[i];
-
-    quickSort(a, 0, n - 1);
-
-    for (int x : a)
-        cout << x << " ";
-
-    return 0;
-}
-
-
-Time: Average O(N log N), worst O(NÂ²).
-73. Implement Linear Search
-Check each element one by one.
+```cpp
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -426,11 +209,15 @@ int main() {
 
     return 0;
 }
+```
 
+**Time:** O(N)
 
-Time: O(N)
-74. Implement Binary Search
-Binary Search works only on a sorted array.
+## 74. Implement Binary Search
+
+**Approach:** Binary Search works only on a sorted array.
+
+```cpp
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -468,11 +255,15 @@ int main() {
 
     return 0;
 }
+```
 
+**Time:** O(log N)
 
-Time: O(log N)
-75. Find the first and last occurrence of an element
-Example: 1 2 2 2 3 4, target 2 â†’ first index 1, last index 3.
+## 75. Find the first and last occurrence of an element
+
+**Approach:** Example: 1 2 2 2 3 4, target 2 → first index 1, last index 3.
+
+```cpp
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -505,12 +296,15 @@ int main() {
 
     return 0;
 }
+```
 
+**Time:** O(N)
 
-Time: O(N)
-76. Find the lower bound and upper bound
-- Lower bound: First position where element is greater than or equal to target.
-- Upper bound: First position where element is greater than target.
+## 76. Find the lower bound and upper bound
+
+**Approach:** - Lower bound: First position where element is greater than or equal to target.
+
+```cpp
 #include <iostream>
 #include <vector>
 #include <algorithm>
@@ -536,11 +330,15 @@ int main() {
 
     return 0;
 }
+```
 
+**Time:** O(log N)
 
-Time: O(log N)
-77. Search in a rotated sorted array
-Example: 4 5 6 7 0 1 2, target 0 â†’ index 4.
+## 77. Search in a rotated sorted array
+
+**Approach:** Example: 4 5 6 7 0 1 2, target 0 → index 4.
+
+```cpp
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -585,11 +383,15 @@ int main() {
 
     return 0;
 }
+```
 
+**Time:** O(log N), assuming distinct elements.
 
-Time: O(log N), assuming distinct elements.
-78. Find the missing element in a sorted array
-Assumption: Array contains numbers from 1 to N, with exactly one missing number.
+## 78. Find the missing element in a sorted array
+
+**Approach:** Assumption: Array contains numbers from 1 to N, with exactly one missing number.
+
+```cpp
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -619,11 +421,15 @@ int main() {
 
     return 0;
 }
+```
 
+**Time:** O(log N)
 
-Time: O(log N)
-79. Find the Kth largest element
-Example: 3 2 1 5 6 4, K = 2 â†’ Answer = 5.
+## 79. Find the Kth largest element
+
+**Approach:** Example: 3 2 1 5 6 4, K = 2 → Answer = 5.
+
+```cpp
 #include <iostream>
 #include <vector>
 #include <algorithm>
@@ -651,11 +457,15 @@ int main() {
 
     return 0;
 }
+```
 
+**Time:** O(N log N)
 
-Time: O(N log N)
-80. Find the Kth smallest element
-Example: 7 10 4 3 20 15, K = 3 â†’ Answer = 7.
+## 80. Find the Kth smallest element
+
+**Approach:** Example: 7 10 4 3 20 15, K = 3 → Answer = 7.
+
+```cpp
 #include <iostream>
 #include <vector>
 #include <algorithm>
@@ -683,13 +493,15 @@ int main() {
 
     return 0;
 }
+```
 
+**Time:** O(N log N)
 
-Time: O(N log N)
-81. Find the minimum number of swaps to sort an array
-Assumption: All array elements are distinct.
+## 81. Find the minimum number of swaps to sort an array
 
-Example: 4 3 2 1 â†’ Minimum swaps = 2.
+**Approach:** Assumption: All array elements are distinct.
+
+```cpp
 #include <iostream>
 #include <vector>
 #include <algorithm>
@@ -739,10 +551,12 @@ int main() {
 
     return 0;
 }
+```
+
+**Time:** O(N log N)
 
 
-Time: O(N log N)
-Final revision â€“ Sorting and Searching
+Final revision – Sorting and Searching
 Question	Priority	Concept
 68. Bubble Sort	Medium	Adjacent swapping
 69. Selection Sort	Medium	Minimum element

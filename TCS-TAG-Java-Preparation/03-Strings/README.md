@@ -1,5 +1,32 @@
 # TCS TAG: Strings (Java 21), 49-67
 
+**Question range:** Q49–Q67  
+**Priority:** High  
+**Language:** Java 21
+
+## Questions
+
+- [49. Reverse a String](#49-reverse-a-string)
+- [50. Palindrome Check](#50-palindrome-check)
+- [51. Count Vowels and Consonants](#51-count-vowels-and-consonants)
+- [52. Frequency of Each Character](#52-frequency-of-each-character)
+- [53. Duplicate Characters](#53-duplicate-characters)
+- [54. First Non-Repeating Character](#54-first-non-repeating-character)
+- [55. Remove Duplicate Characters](#55-remove-duplicate-characters)
+- [56. Anagram Check](#56-anagram-check)
+- [57. Reverse Words in a Sentence](#57-reverse-words-in-a-sentence)
+- [58. Longest Word in a Sentence](#58-longest-word-in-a-sentence)
+- [59. Most Frequent Character](#59-most-frequent-character)
+- [60. Only Digits Check](#60-only-digits-check)
+- [61. All Permutations](#61-all-permutations)
+- [62. All Substrings](#62-all-substrings)
+- [63. Longest Common Prefix](#63-longest-common-prefix)
+- [64. Longest Substring Without Repeating Characters](#64-longest-substring-without-repeating-characters)
+- [65. String Rotation Check](#65-string-rotation-check)
+- [66. String Compression](#66-string-compression)
+- [67. Minimum Replacements to Make All Characters Identical](#67-minimum-replacements-to-make-all-characters-identical)
+
+
 Only `main` is `static`. `nextLine()` reads the whole line, so spaces are kept.
 
 ## 49. Reverse a String
@@ -620,3 +647,8 @@ aabbb
 ```
 2
 ```
+
+---
+
+[Back to the preparation guide](../README.md)
+
