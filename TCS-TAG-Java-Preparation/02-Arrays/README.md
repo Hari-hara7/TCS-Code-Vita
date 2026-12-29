@@ -1,778 +1,1165 @@
-# TCS TAG: Arrays, 28 C++ Programs (21-48)
+# TCS TAG: Arrays (Java 21), 21-48
 
-**Input:** `n`, then `n` integers, unless a question says otherwise.
+**Input:** `n`, then `n` integers, unless a question says otherwise. Only `main` is `static`.
 
 ## 21. Largest and smallest element
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int largest = a[0];
-    int smallest = a[0];
-
-    for (int i = 1; i < n; i++) {
-        if (a[i] > largest) largest = a[i];
-        if (a[i] < smallest) smallest = a[i];
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    cout << "Largest = " << largest << endl;
-    cout << "Smallest = " << smallest;
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        long largest = a[0], smallest = a[0];
+        for (long x : a) {
+            if (x > largest) largest = x;
+            if (x < smallest) smallest = x;
+        }
+        System.out.println("Largest = " + largest);
+        System.out.print("Smallest = " + smallest);
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+5
+4 9 1 7 3
+```
+**Output**
+```
+Largest = 9
+Smallest = 1
 ```
 
 ## 22. Second-largest element
-```cpp
-#include <iostream>
-#include <vector>
-#include <climits>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int largest = INT_MIN;
-    int second = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (a[i] > largest) {
-            second = largest;
-            largest = a[i];
-        }
-        else if (a[i] > second && a[i] != largest) {
-            second = a[i];
-        }
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    if (second == INT_MIN) cout << "No second largest element";
-    else cout << second;
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        long first = Long.MIN_VALUE, second = Long.MIN_VALUE;
+        for (long x : a) {
+            if (x > first) {
+                second = first;
+                first = x;
+            } else if (x > second && x != first) {
+                second = x;
+            }
+        }
+        if (second == Long.MIN_VALUE) System.out.print("No second largest element");
+        else System.out.print(second);
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+5
+10 5 10 8 2
+```
+**Output**
+```
+8
 ```
 
 ## 23. Second-smallest element
-```cpp
-#include <iostream>
-#include <vector>
-#include <climits>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int smallest = INT_MAX;
-    int second = INT_MAX;
-
-    for (int i = 0; i < n; i++) {
-        if (a[i] < smallest) {
-            second = smallest;
-            smallest = a[i];
-        }
-        else if (a[i] < second && a[i] != smallest) {
-            second = a[i];
-        }
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    if (second == INT_MAX) cout << "No second smallest element";
-    else cout << second;
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        long first = Long.MAX_VALUE, second = Long.MAX_VALUE;
+        for (long x : a) {
+            if (x < first) {
+                second = first;
+                first = x;
+            } else if (x < second && x != first) {
+                second = x;
+            }
+        }
+        if (second == Long.MAX_VALUE) System.out.print("No second smallest element");
+        else System.out.print(second);
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+5
+10 5 10 8 2
+```
+**Output**
+```
+5
 ```
 
 ## 24. Sum and average
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    int sum = 0;
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    for (int i = 0; i < n; i++) {
-        cin >> a[i];
-        sum += a[i];
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    double avg = (double)sum / n;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        long sum = 0;
+        for (long x : a) sum += x;
+        System.out.println("Sum = " + sum);
+        System.out.print("Average = " + (double) sum / n);
+    }
 
-    cout << "Sum = " << sum << endl;
-    cout << "Average = " << avg;
-    return 0;
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+2
+2 3
+```
+**Output**
+```
+Sum = 5
+Average = 2.5
 ```
 
 ## 25. Reverse an array
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int left = 0;
-    int right = n - 1;
-
-    while (left < right) {
-        swap(a[left], a[right]);
-        left++;
-        right--;
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    for (int x : a) cout << x << " ";
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        for (int i = 0, j = n - 1; i < j; i++, j--) swap(a, i, j);
+        for (long x : a) System.out.print(x + " ");
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
+
+    void swap(long[] a, int i, int j) {
+        long t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+    }
 }
+```
+**Sample input**
+```
+5
+1 2 3 4 5
+```
+**Output**
+```
+5 4 3 2 1
 ```
 
 ## 26. Sort ascending and descending
-```cpp
-#include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    sort(a.begin(), a.end());
+    public static void main(String[] args) {
+        new Main().solve();
+    }
 
-    cout << "Ascending: ";
-    for (int x : a) cout << x << " ";
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        Arrays.sort(a);
+        System.out.print("Ascending: ");
+        for (long x : a) System.out.print(x + " ");
+        System.out.print("\nDescending: ");
+        for (int i = n - 1; i >= 0; i--) System.out.print(a[i] + " ");
+    }
 
-    cout << "\nDescending: ";
-    for (int i = n - 1; i >= 0; i--) cout << a[i] << " ";
-    return 0;
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
 ```
+**Sample input**
+```
+4
+3 1 4 2
+```
+**Output**
+```
+Ascending: 1 2 3 4 
+Descending: 4 3 2 1
+```
 
-## 27. Remove duplicates
-Prints unique elements in sorted order.
-```cpp
-#include <iostream>
-#include <vector>
-#include <set>
-using namespace std;
+## 27. Remove duplicates (sorted output)
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    set<int> s;
-    for (int i = 0; i < n; i++) s.insert(a[i]);
+    public static void main(String[] args) {
+        new Main().solve();
+    }
 
-    for (int x : s) cout << x << " ";
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        Set<Long> s = new TreeSet<>();
+        for (long x : a) s.add(x);
+        for (long x : s) System.out.print(x + " ");
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+6
+4 2 4 1 2 5
+```
+**Output**
+```
+1 2 4 5
 ```
 
 ## 28. Find duplicates
-```cpp
-#include <iostream>
-#include <vector>
-#include <map>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    map<int, int> freq;
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    for (int i = 0; i < n; i++) {
-        cin >> a[i];
-        freq[a[i]]++;
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    for (auto x : freq) {
-        if (x.second > 1) cout << x.first << " ";
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        Map<Long, Integer> freq = new TreeMap<>();
+        for (long x : a) freq.put(x, freq.getOrDefault(x, 0) + 1);
+        for (long x : freq.keySet()) {
+            if (freq.get(x) > 1) System.out.print(x + " ");
+        }
     }
-    return 0;
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+6
+4 2 4 1 2 5
+```
+**Output**
+```
+2 4
 ```
 
 ## 29. Frequency of each element
-```cpp
-#include <iostream>
-#include <vector>
-#include <map>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    map<int, int> freq;
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    for (int i = 0; i < n; i++) {
-        cin >> a[i];
-        freq[a[i]]++;
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    for (auto x : freq) {
-        cout << x.first << " occurs "
-             << x.second << " times" << endl;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        Map<Long, Integer> freq = new TreeMap<>();
+        for (long x : a) freq.put(x, freq.getOrDefault(x, 0) + 1);
+        for (long x : freq.keySet()) {
+            System.out.println(x + " occurs " + freq.get(x) + " times");
+        }
     }
-    return 0;
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+5
+2 3 2 2 3
+```
+**Output**
+```
+2 occurs 3 times
+3 occurs 2 times
 ```
 
 ## 30. Missing number
-**Input:** `N`, then `N-1` integers from 1 to N.
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+**Input:** `N`, then `N-1` integers.
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n - 1);
-    int sum = 0;
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    for (int i = 0; i < n - 1; i++) {
-        cin >> a[i];
-        sum += a[i];
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    int total = n * (n + 1) / 2;
-    cout << total - sum;
-    return 0;
+    void solve() {
+        long n = sc.nextLong();
+        long sum = 0;
+        for (int i = 0; i < n - 1; i++) sum += sc.nextLong();
+        System.out.print(n * (n + 1) / 2 - sum);
+    }
 }
+```
+**Sample input**
+```
+5
+1 2 4 5
+```
+**Output**
+```
+3
 ```
 
 ## 31. Element appearing once
-Assumes every other element appears exactly twice.
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int ans = 0;
-    for (int i = 0; i < n; i++) ans = ans ^ a[i];
+    public static void main(String[] args) {
+        new Main().solve();
+    }
 
-    cout << ans;
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        long ans = 0;
+        for (long x : a) ans ^= x;
+        System.out.print(ans);
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+5
+2 3 5 3 2
+```
+**Output**
+```
+5
 ```
 
 ## 32. Majority element
-Appears more than N/2 times.
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int candidate = 0;
-    int count = 0;
-
-    for (int i = 0; i < n; i++) {
-        if (count == 0) candidate = a[i];
-        if (a[i] == candidate) count++;
-        else count--;
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    count = 0;
-    for (int x : a) {
-        if (x == candidate) count++;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        long candidate = 0;
+        int count = 0;
+        for (long x : a) {
+            if (count == 0) candidate = x;
+            if (x == candidate) count++;
+            else count--;
+        }
+        count = 0;
+        for (long x : a) if (x == candidate) count++;
+        if (count > n / 2) System.out.print(candidate);
+        else System.out.print("No majority element");
     }
 
-    if (count > n / 2) cout << candidate;
-    else cout << "No majority element";
-    return 0;
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+7
+2 2 1 1 1 2 2
+```
+**Output**
+```
+2
 ```
 
 ## 33. Move zeros to the end
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int index = 0;
-    for (int i = 0; i < n; i++) {
-        if (a[i] != 0) {
-            a[index] = a[i];
-            index++;
+    public static void main(String[] args) {
+        new Main().solve();
+    }
+
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        int index = 0;
+        for (int i = 0; i < n; i++) {
+            if (a[i] != 0) a[index++] = a[i];
         }
+        while (index < n) a[index++] = 0;
+        for (long x : a) System.out.print(x + " ");
     }
 
-    while (index < n) {
-        a[index] = 0;
-        index++;
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
     }
-
-    for (int x : a) cout << x << " ";
-    return 0;
 }
+```
+**Sample input**
+```
+5
+0 1 0 3 12
+```
+**Output**
+```
+1 3 12 0 0
 ```
 
 ## 34. Move negatives to one side
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int index = 0;
-    for (int i = 0; i < n; i++) {
-        if (a[i] < 0) {
-            swap(a[i], a[index]);
-            index++;
-        }
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    for (int x : a) cout << x << " ";
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        int index = 0;
+        for (int i = 0; i < n; i++) {
+            if (a[i] < 0) swap(a, i, index++);
+        }
+        for (long x : a) System.out.print(x + " ");
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
+
+    void swap(long[] a, int i, int j) {
+        long t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+    }
 }
+```
+**Sample input**
+```
+6
+1 -2 3 -4 -1 4
+```
+**Output**
+```
+-2 -4 -1 1 3 4
 ```
 
 ## 35. Separate even and odd
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    cout << "Even numbers: ";
-    for (int i = 0; i < n; i++) {
-        if (a[i] % 2 == 0) cout << a[i] << " ";
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    cout << "\nOdd numbers: ";
-    for (int i = 0; i < n; i++) {
-        if (a[i] % 2 != 0) cout << a[i] << " ";
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        System.out.print("Even numbers: ");
+        for (long x : a) if (x % 2 == 0) System.out.print(x + " ");
+        System.out.print("\nOdd numbers: ");
+        for (long x : a) if (x % 2 != 0) System.out.print(x + " ");
     }
-    return 0;
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+5
+1 2 3 4 5
+```
+**Output**
+```
+Even numbers: 2 4 
+Odd numbers: 1 3 5
 ```
 
 ## 36. Merge two sorted arrays
 **Input:** `n m`, then both arrays.
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n, m;
-    cin >> n >> m;
-    vector<int> a(n), b(m), c;
-    for (int i = 0; i < n; i++) cin >> a[i];
-    for (int i = 0; i < m; i++) cin >> b[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int i = 0, j = 0;
-    while (i < n && j < m) {
-        if (a[i] < b[j]) c.push_back(a[i++]);
-        else c.push_back(b[j++]);
+    public static void main(String[] args) {
+        new Main().solve();
     }
-    while (i < n) c.push_back(a[i++]);
-    while (j < m) c.push_back(b[j++]);
 
-    for (int x : c) cout << x << " ";
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        int m = sc.nextInt();
+        long[] a = read(n);
+        long[] b = read(m);
+        int i = 0, j = 0;
+        while (i < n && j < m) System.out.print((a[i] < b[j] ? a[i++] : b[j++]) + " ");
+        while (i < n) System.out.print(a[i++] + " ");
+        while (j < m) System.out.print(b[j++] + " ");
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+3 3
+1 3 5
+2 4 6
+```
+**Output**
+```
+1 2 3 4 5 6
 ```
 
 ## 37. Intersection of two arrays
 **Input:** `n m`, then both arrays.
-```cpp
-#include <iostream>
-#include <vector>
-#include <set>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n, m;
-    cin >> n >> m;
-    vector<int> a(n), b(m);
-    set<int> s;
-    for (int i = 0; i < n; i++) cin >> a[i];
-    for (int i = 0; i < m; i++) cin >> b[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    for (int x : a) s.insert(x);
-
-    set<int> ans;
-    for (int x : b) {
-        if (s.count(x)) ans.insert(x);
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    for (int x : ans) cout << x << " ";
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        int m = sc.nextInt();
+        long[] a = read(n);
+        long[] b = read(m);
+        Set<Long> s = new HashSet<>();
+        for (long x : a) s.add(x);
+        Set<Long> ans = new TreeSet<>();
+        for (long x : b) if (s.contains(x)) ans.add(x);
+        for (long x : ans) System.out.print(x + " ");
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+4 3
+1 2 2 3
+2 3 4
+```
+**Output**
+```
+2 3
 ```
 
 ## 38. Union of two arrays
 **Input:** `n m`, then both arrays.
-```cpp
-#include <iostream>
-#include <vector>
-#include <set>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n, m;
-    cin >> n >> m;
-    vector<int> a(n), b(m);
-    set<int> s;
-    for (int i = 0; i < n; i++) cin >> a[i];
-    for (int i = 0; i < m; i++) cin >> b[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    for (int x : a) s.insert(x);
-    for (int x : b) s.insert(x);
+    public static void main(String[] args) {
+        new Main().solve();
+    }
 
-    for (int x : s) cout << x << " ";
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        int m = sc.nextInt();
+        long[] a = read(n);
+        long[] b = read(m);
+        Set<Long> s = new TreeSet<>();
+        for (long x : a) s.add(x);
+        for (long x : b) s.add(x);
+        for (long x : s) System.out.print(x + " ");
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+3 3
+1 2 3
+3 4 5
+```
+**Output**
+```
+1 2 3 4 5
 ```
 
 ## 39. Pairs with target sum
 **Input:** `n`, array, target.
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n, target;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
-    cin >> target;
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    for (int i = 0; i < n; i++) {
-        for (int j = i + 1; j < n; j++) {
-            if (a[i] + a[j] == target) {
-                cout << a[i] << " " << a[j] << endl;
+    public static void main(String[] args) {
+        new Main().solve();
+    }
+
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        long target = sc.nextLong();
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                if (a[i] + a[j] == target) System.out.println(a[i] + " " + a[j]);
             }
         }
     }
-    return 0;
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+5
+1 5 7 -1 5
+6
+```
+**Output**
+```
+1 5
+1 5
+7 -1
 ```
 
 ## 40. Triplets with target sum
 **Input:** `n`, array, target.
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n, target;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
-    cin >> target;
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    for (int i = 0; i < n; i++) {
-        for (int j = i + 1; j < n; j++) {
-            for (int k = j + 1; k < n; k++) {
-                if (a[i] + a[j] + a[k] == target) {
-                    cout << a[i] << " "
-                         << a[j] << " "
-                         << a[k] << endl;
+    public static void main(String[] args) {
+        new Main().solve();
+    }
+
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        long target = sc.nextLong();
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                for (int k = j + 1; k < n; k++) {
+                    if (a[i] + a[j] + a[k] == target) {
+                        System.out.println(a[i] + " " + a[j] + " " + a[k]);
+                    }
                 }
             }
         }
     }
-    return 0;
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+5
+1 2 3 4 5
+9
+```
+**Output**
+```
+1 3 5
+2 3 4
 ```
 
 ## 41. Maximum subarray sum (Kadane)
-```cpp
-#include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int current = a[0];
-    int maximum = a[0];
-
-    for (int i = 1; i < n; i++) {
-        current = max(a[i], current + a[i]);
-        maximum = max(maximum, current);
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    cout << maximum;
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        long current = a[0], maximum = a[0];
+        for (int i = 1; i < n; i++) {
+            current = Math.max(a[i], current + a[i]);
+            maximum = Math.max(maximum, current);
+        }
+        System.out.print(maximum);
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
 ```
+**Sample input**
+```
+9
+-2 1 -3 4 -1 2 1 -5 4
+```
+**Output**
+```
+6
+```
 
-## 42. Equilibrium index
-Left sum equals right sum. 0-based index.
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+## 42. Equilibrium index (0-based)
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    int total = 0;
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    for (int i = 0; i < n; i++) {
-        cin >> a[i];
-        total += a[i];
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    int leftSum = 0;
-    for (int i = 0; i < n; i++) {
-        total -= a[i];
-        if (leftSum == total) {
-            cout << i;
-            return 0;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        long total = 0, leftSum = 0;
+        for (long x : a) total += x;
+        for (int i = 0; i < n; i++) {
+            total -= a[i];
+            if (leftSum == total) {
+                System.out.print(i);
+                return;
+            }
+            leftSum += a[i];
         }
-        leftSum += a[i];
+        System.out.print(-1);
     }
 
-    cout << -1;
-    return 0;
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+7
+-7 1 5 2 -4 3 0
+```
+**Output**
+```
+3
 ```
 
 ## 43. Leaders in an array
-A leader is greater than or equal to every element on its right.
-```cpp
-#include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int maximum = a[n - 1];
-    vector<int> leaders;
-    leaders.push_back(maximum);
-
-    for (int i = n - 2; i >= 0; i--) {
-        if (a[i] >= maximum) {
-            maximum = a[i];
-            leaders.push_back(a[i]);
-        }
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    reverse(leaders.begin(), leaders.end());
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        List<Long> leaders = new ArrayList<>();
+        long maximum = a[n - 1];
+        leaders.add(maximum);
+        for (int i = n - 2; i >= 0; i--) {
+            if (a[i] >= maximum) {
+                maximum = a[i];
+                leaders.add(a[i]);
+            }
+        }
+        Collections.reverse(leaders);
+        for (long x : leaders) System.out.print(x + " ");
+    }
 
-    for (int x : leaders) cout << x << " ";
-    return 0;
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+6
+16 17 4 3 5 2
+```
+**Output**
+```
+17 5 2
 ```
 
 ## 44. Product except self
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n), ans(n, 1);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int left = 1;
-    for (int i = 0; i < n; i++) {
-        ans[i] = left;
-        left *= a[i];
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    int right = 1;
-    for (int i = n - 1; i >= 0; i--) {
-        ans[i] *= right;
-        right *= a[i];
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        long[] ans = new long[n];
+        long left = 1, right = 1;
+        for (int i = 0; i < n; i++) {
+            ans[i] = left;
+            left *= a[i];
+        }
+        for (int i = n - 1; i >= 0; i--) {
+            ans[i] *= right;
+            right *= a[i];
+        }
+        for (long x : ans) System.out.print(x + " ");
     }
 
-    for (int x : ans) cout << x << " ";
-    return 0;
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+4
+1 2 3 4
+```
+**Output**
+```
+24 12 8 6
 ```
 
 ## 45. Maximum difference
-Maximum `a[j] - a[i]` where `j > i`.
-```cpp
-#include <iostream>
-#include <vector>
-#include <climits>
-#include <algorithm>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    int minimum = a[0];
-    int maximumDiff = INT_MIN;
-
-    for (int i = 1; i < n; i++) {
-        maximumDiff = max(maximumDiff, a[i] - minimum);
-        minimum = min(minimum, a[i]);
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    cout << maximumDiff;
-    return 0;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        if (n < 2) {
+            System.out.print("None");
+            return;
+        }
+        long minimum = a[0], best = Long.MIN_VALUE;
+        for (int i = 1; i < n; i++) {
+            best = Math.max(best, a[i] - minimum);
+            minimum = Math.min(minimum, a[i]);
+        }
+        System.out.print(best);
+    }
+
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+6
+7 1 5 3 6 4
+```
+**Output**
+```
+5
 ```
 
 ## 46. Rotate right by K
 **Input:** `n`, array, `k`.
-```cpp
-#include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n, k;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
-    cin >> k;
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    k = k % n;
+    public static void main(String[] args) {
+        new Main().solve();
+    }
 
-    reverse(a.begin(), a.end());
-    reverse(a.begin(), a.begin() + k);
-    reverse(a.begin() + k, a.end());
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        int k = sc.nextInt() % n;
+        reverse(a, 0, n - 1);
+        reverse(a, 0, k - 1);
+        reverse(a, k, n - 1);
+        for (long x : a) System.out.print(x + " ");
+    }
 
-    for (int x : a) cout << x << " ";
-    return 0;
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
+
+    void reverse(long[] a, int i, int j) {
+        while (i < j) {
+            long t = a[i];
+            a[i++] = a[j];
+            a[j--] = t;
+        }
+    }
 }
+```
+**Sample input**
+```
+5
+1 2 3 4 5
+2
+```
+**Output**
+```
+4 5 1 2 3
 ```
 
 ## 47. Longest consecutive sequence
-Example: `100 4 200 1 3 2` gives length 4.
-```cpp
-#include <iostream>
-#include <vector>
-#include <set>
-#include <algorithm>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    set<int> s;
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    for (int i = 0; i < n; i++) {
-        cin >> a[i];
-        s.insert(a[i]);
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    int longest = 0;
-    for (int x : s) {
-        if (s.find(x - 1) == s.end()) {
-            int current = x;
-            int count = 1;
-            while (s.find(current + 1) != s.end()) {
-                current++;
-                count++;
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        Set<Long> s = new HashSet<>();
+        for (long x : a) s.add(x);
+        int longest = 0;
+        for (long x : s) {
+            if (!s.contains(x - 1)) {
+                long current = x;
+                int count = 1;
+                while (s.contains(current + 1)) {
+                    current++;
+                    count++;
+                }
+                longest = Math.max(longest, count);
             }
-            longest = max(longest, count);
         }
+        System.out.print(longest);
     }
 
-    cout << longest;
-    return 0;
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+6
+100 4 200 1 3 2
+```
+**Output**
+```
+4
 ```
 
 ## 48. Maximum sum subarray of size K
 **Input:** `n`, array, `k`.
-```cpp
-#include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
+```java
+import java.util.*;
 
-int main() {
-    int n, k;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
-    cin >> k;
+public class Main {
+    Scanner sc = new Scanner(System.in);
 
-    if (k <= 0 || k > n) {
-        cout << "Invalid K";
-        return 0;
+    public static void main(String[] args) {
+        new Main().solve();
     }
 
-    int sum = 0;
-    for (int i = 0; i < k; i++) sum += a[i];
-
-    int maximum = sum;
-    for (int i = k; i < n; i++) {
-        sum += a[i] - a[i - k];
-        maximum = max(maximum, sum);
+    void solve() {
+        int n = sc.nextInt();
+        long[] a = read(n);
+        int k = sc.nextInt();
+        if (k <= 0 || k > n) {
+            System.out.print("Invalid K");
+            return;
+        }
+        long sum = 0;
+        for (int i = 0; i < k; i++) sum += a[i];
+        long maximum = sum;
+        for (int i = k; i < n; i++) {
+            sum += a[i] - a[i - k];
+            maximum = Math.max(maximum, sum);
+        }
+        System.out.print(maximum);
     }
 
-    cout << maximum;
-    return 0;
+    long[] read(int n) {
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        return a;
+    }
 }
+```
+**Sample input**
+```
+6
+2 1 5 1 3 2
+3
+```
+**Output**
+```
+9
 ```
